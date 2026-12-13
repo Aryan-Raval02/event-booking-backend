@@ -5,6 +5,7 @@ import { corsOptions } from './config/cors.config';
 import { globalErrorMiddleware } from './exception/global-error.middleware';
 import { NotFoundException } from './exception/not-found.exception';
 import { createAuthRouter } from './modules/auth/auth.routes';
+import { createEventRouter } from './modules/event/event.routes';
 import { sendSuccess } from './utility/response.util';
 
 /**
@@ -22,6 +23,7 @@ export function createApp(): Express {
   });
 
   app.use('/api/auth', createAuthRouter());
+  app.use('/api/events', createEventRouter());
 
   app.use((_req, _res, next) => {
     next(new NotFoundException('Endpoint not found'));
