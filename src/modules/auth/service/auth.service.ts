@@ -2,7 +2,7 @@ import { JwtService } from '../../../security/jwt.service';
 import { PasswordHasher } from '../../../security/password.hasher';
 import { NotFoundException } from '../../../exception/not-found.exception';
 import { LoginDto, RegisterDto } from '../dto/auth.dto';
-import { PublicUser, toPublicUser } from '../entities/user.entity';
+import { PublicUser, toPublicUser, UserEntity } from '../entities/user.entity';
 import { UserRole } from '../enums/user-role.enum';
 import {
   EmailAlreadyExistsException,
@@ -40,16 +40,7 @@ export class AuthService {
       role: UserRole.USER,
     });
 
-    const token = this.jwtService.sign({
-      sub: user.id,
-      email: user.email,
-      role: user.role,
-    });
-
-    return {
-      user: toPublicUser(user),
-      token,
-    };
+    return this.buildAuthResult(user);
   }
 
   async login(dto: LoginDto): Promise<AuthResult> {
@@ -63,6 +54,10 @@ export class AuthService {
       throw new InvalidCredentialsException();
     }
 
+    return this.buildAuthResult(user);
+  }
+
+  private buildAuthResult(user: UserEntity): AuthResult {
     const token = this.jwtService.sign({
       sub: user.id,
       email: user.email,
