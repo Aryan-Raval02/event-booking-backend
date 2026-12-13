@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  role         String    @default("USER")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  bookings     Booking[]
+
+  @@map("users")
+}
+
+model Event {
+  id             String    @id @default(uuid())
+  eventCode      String    @unique @map("event_code")
+  name           String
+  venue          String
+  category       String
+  dateTime       DateTime  @map("date_time")
+  ticketPrice    Float     @map("ticket_price")
+  seatsAvailable Int       @map("seats_available")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+  bookings       Booking[]
+
+  @@index([dateTime])
+  @@index([category])
+  @@map("events")
+}
+
+model Booking {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  eventId    String   @map("event_id")
+  tickets    Int
+  totalPrice Float    @map("total_price")
+  bookedAt   DateTime @default(now()) @map("booked_at")
+  status     String   @default("CONFIRMED")
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([eventId])
+  @@map("bookings")
+}
