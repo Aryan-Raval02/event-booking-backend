@@ -2,7 +2,10 @@
 
 Modular RESTful API built with **Node.js, TypeScript, Express, Prisma (SQLite), and Vitest** using **Test-Driven Development (Red-Green-Refactor)**.
 
+- **Live Backend API**: https://api-events.aryanraval.pro (Health: https://api-events.aryanraval.pro/api/health)
+- **Live Frontend App**: https://events.aryanraval.pro
 - **Frontend Repository**: https://github.com/Aryan-Raval02/event-booking-frontend
+- **Main Overview Repository**: https://github.com/Aryan-Raval02/event-booking-system
 
 ---
 
